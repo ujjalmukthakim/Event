@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Event</title>
+  <link rel="stylesheet" href="{% static 'css/output.css' %}" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+NSW:wght@100..400&family=Playwrite+AU+QLD:wght@100..400&display=swap" rel="stylesheet">
+
+  
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+ 
+  <style>
+    body {
+      font-family: 'Playwrite AU NSW', 'Playwrite AU QLD', serif;
+      
+    }
+  </style>
+</head>
+<body class="h-[100vh] bg-cover bg-center bg-no-repeat p-8" style="background-image: url('/static/images/full.jpg');">
+
+
+
+<nav class="bg-gradient-to-r from-zinc-500 via-zinc-700 to-sky-800 shadow-md fixed top-0 left-0 w-full z-50" x-data="{ open: false }">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+
+   
+    <div class="text-2xl font-extrabold text-white tracking-wide">
+      Event Manager
+    </div>
+
+  
+    <div class="md:hidden">
+      <button @click="open = !open" class="text-white focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path x-show="!open" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          <path x-show="open" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    
+    <div class="space-x-6 hidden md:flex">
+      <a href="{% url 'create_category' %}" class="text-white hover:underline font-semibold transition duration-200">Admin</a>
+      <a href="{% url 'create_event' %}" class="text-white hover:underline font-semibold transition duration-200">Event</a>
+      <a href="{% url 'create_participent' %}" class="text-white hover:underline font-semibold transition duration-200">Participant</a>
+    </div>
+
+
+    <div class="hidden md:flex items-center space-x-2">
+      <input type="text" placeholder="Search..."
+        class="px-3 py-1 border border-white text-gray-800 bg-white rounded-md focus:outline-none focus:ring focus:border-blue-400" />
+      <button class="bg-white text-orange-700 px-3 py-1 rounded-md font-semibold hover:bg-orange-100 transition duration-200">
+        Search
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div x-show="open" class="md:hidden px-4 pb-4">
+    <a href="{% url 'create_category' %}" class="block py-2 text-white font-medium hover:underline">Admin</a>
+    <a href="{% url 'create_event' %}" class="block py-2 text-white font-medium hover:underline">Event</a>
+    <a href="{% url 'create_participent' %}" class="block py-2 text-white font-medium hover:underline">Participant</a>
+    <div class="mt-2 flex space-x-2">
+      <input type="text" placeholder="Search..."
+        class="flex-1 px-3 py-1 border border-white text-gray-800 bg-white rounded-md focus:outline-none focus:ring focus:border-blue-400" />
+      <button class="bg-white text-orange-700 px-3 py-1 rounded-md font-semibold hover:bg-orange-100 transition duration-200">
+        Search
+      </button>
+    </div>
+  </div>
+</nav>
+
+
+
+<div class="max-w-6xl mx-auto mt-28 px-4 pt-10 overflow-x-auto">
+  <div class="flex gap-6 min-w-max pb-4">
+    {% for category in all_category %}
+
+   
+    <div class="relative bg-cover bg-center bg-no-repeat rounded-xl shadow-md overflow-hidden min-h-[180px] w-[300px] flex-shrink-0 flex items-end transform transition duration-300 hover:shadow-2xl hover:-translate-y-2 hover:brightness-75" style="background-image: url('/static/images/event.jpg');">
+      
+     
+      <div class="bg-black bg-opacity-40 w-full h-full absolute top-0 left-0"></div>
+
+    
+      <div class="relative z-10 p-6 text-white w-full">
+        <h2 class="text-xl font-semibold mb-2">Category: {{ category.name }}</h2>
+        <p>Total Events: <span class="font-bold">{{category.total_event}}</span></p>
+        <p>Total Participants: <span class="font-bold">{{category.total_participant}}</span></p>
+      </div>
+
+    </div>
+
+    {% endfor %}
+  </div>
+</div>
+
+  </div>
+</div>
+
+</div>
+
+
+ 
+
+ 
+
+</div>
+
+
+
+
+
+
+
+<div class="max-w-3xl mx-auto mt-18 bg-black bg-opacity-50 text-white p-6 border border-white rounded-lg shadow-lg">
+
+  <h1 class="text-4xl font-bold mb-4">Welcome to Our Event Management</h1>
+  
+  <p class="mb-2">
+    We are dedicated to planning, organizing, and managing impactful events with creativity and professionalism.
+  </p>
+  
+  <p class="mb-2">
+    Whether it's a corporate seminar or a cultural program, we ensure smooth execution and memorable experiences.
+  </p>
+
+  <p>
+    Contact us to make your event seamless and special.
+  </p>
+
+</div>
+
+<a href="{% url 'all_events' %}">
+<div class="max-w-2xl mx-auto mt-10 bg-black bg-opacity-50 text-white p-6 border border-white rounded-lg shadow-lg text-center">
+
+  <h1 class="text-4xl font-bold mb-4">Click Here To See All Events</h1>
+
+
+  <div class="flex justify-center mt-4">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 animate-bounce text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </div>
+
+</div>
+</a>
+
+
+
+
+</body>
+</html>

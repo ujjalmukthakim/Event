@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.c{
+    color:rgb(34, 210, 14);
+}
