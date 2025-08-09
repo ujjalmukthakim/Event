@@ -15,18 +15,20 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path,include
 from eventapp.views import new,create_event,create_category,create_participent,all_events,edit_event,delete_event
 from debug_toolbar.toolbar import debug_toolbar_urls
 
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',new,name='homepage'),
+    path('homepage',new,name='homepage'),
     path('event',create_event,name='create_event'),
     path('category/',create_category,name='create_category'),
     path('participent/',create_participent,name='create_participent'),
     path('events/',all_events,name='all_events'),
     path('event/edit/<int:id>/', edit_event, name='edit_event'),
     path('event/delete/<int:id>/', delete_event, name='delete_event'),
+    path('',include('user.urls'))
 
 ]+ debug_toolbar_urls()

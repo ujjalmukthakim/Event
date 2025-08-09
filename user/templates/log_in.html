@@ -1,0 +1,42 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login</title>
+  <link href="{% static 'css/output.css' %}" rel="stylesheet" />
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white p-8 rounded-lg shadow-md max-w-md w-full">
+    <h1 class="text-3xl font-bold mb-6 text-center text-rose-600">Event Management</h1>
+
+    <form method="POST" action="{% url 'log_in' %}">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="mb-4">
+        {{ form.username.errors }}
+        {{ form.username }}
+      </div>
+      <div class="mb-6">
+        {{ form.password.errors }}
+        {{ form.password }}
+      </div>
+
+      <button type="submit" 
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-md shadow">
+        Log In
+      </button>
+    </form>
+
+    <hr class="my-6" />
+
+    <div class="text-center">
+      <a href="{% url "sign_up" %}" class="text-blue-600 font-semibold hover:underline">Sing Up?</a>
+    </div>
+  </div>
+
+</body>
+</html>
