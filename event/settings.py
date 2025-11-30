@@ -82,20 +82,20 @@ WSGI_APPLICATION = 'event.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': BASE_DIR / 'db.sqlite3',
-#     }
-# }
-
 DATABASES = {
-    'default': dj_database_url.config(
-        default='postgresql://todo_l60l_user:IOxwULYX1hSwhtlZNzlj6AZZTIf8hmUn@dpg-d24gubqdbo4c739ng12g-a.oregon-postgres.render.com/todo_l60l',
-        conn_max_age=600,
-        ssl_require=True
-    )
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
 }
+
+# DATABASES = {
+#     'default': dj_database_url.config(
+#         default='postgresql://todo_l60l_user:IOxwULYX1hSwhtlZNzlj6AZZTIf8hmUn@dpg-d24gubqdbo4c739ng12g-a.oregon-postgres.render.com/todo_l60l',
+#         conn_max_age=600,
+#         ssl_require=True
+#     )
+# }
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
